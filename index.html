@@ -621,6 +621,111 @@
     color: var(--purple-soft);
   }
 
+  .mini-l2d {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 10px;
+    height: 100%;
+  }
+  .l2d-stage {
+    position: relative;
+    flex: none;
+    width: 82px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background:
+      radial-gradient(80px 90px at 50% 18%, rgba(139, 92, 246, 0.24), transparent 70%),
+      linear-gradient(180deg, rgba(23, 23, 31, 0.9), rgba(12, 12, 16, 0.9));
+    box-shadow: 0 18px 40px -24px #000;
+  }
+  .l2d-glow {
+    position: absolute;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.55), rgba(59, 130, 246, 0.12) 58%, transparent 70%);
+    filter: blur(2px);
+  }
+  .l2d-face {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid rgba(196, 181, 253, 0.45);
+    background: linear-gradient(160deg, #262636, #15151c 70%);
+    box-shadow: inset 0 0 16px rgba(139, 92, 246, 0.35);
+  }
+  .l2d-face::before,
+  .l2d-face::after {
+    content: "";
+    position: absolute;
+    top: 18px;
+    width: 5px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--purple-soft);
+    box-shadow: 0 0 8px rgba(196, 181, 253, 0.8);
+  }
+  .l2d-face::before { left: 11px; }
+  .l2d-face::after { right: 11px; }
+  .l2d-tag {
+    position: relative;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    background: rgba(139, 92, 246, 0.12);
+    color: var(--purple-soft);
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.08em;
+  }
+
+  .l2d-chat {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(15, 15, 19, 0.72);
+    box-shadow: 0 18px 40px -24px #000;
+  }
+  .l2d-msg {
+    align-self: flex-start;
+    max-width: 100%;
+    padding: 5px 8px;
+    border-radius: 8px 8px 8px 3px;
+    border: 1px solid rgba(139, 92, 246, 0.22);
+    background: rgba(139, 92, 246, 0.12);
+    color: #d4d4d8;
+    font-size: 9.5px;
+    line-height: 1.45;
+  }
+  .l2d-msg.me {
+    align-self: flex-end;
+    border-color: rgba(59, 130, 246, 0.22);
+    border-radius: 8px 8px 3px 8px;
+    background: rgba(59, 130, 246, 0.12);
+  }
+  .l2d-meta {
+    margin-top: 2px;
+    color: var(--dim);
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.04em;
+    text-align: right;
+  }
+
   .work-body { display: flex; flex-direction: column; flex: 1; padding: 20px; }
 
   .work-top {
@@ -667,6 +772,12 @@
     color: var(--muted);
     font-size: 14px;
     line-height: 1.7;
+  }
+  .work-card .work-note {
+    margin-top: 10px;
+    color: var(--dim);
+    font-size: 11.5px;
+    line-height: 1.55;
   }
 
   .chips {
@@ -1187,7 +1298,7 @@
       <div class="section-head reveal">
         <p class="kicker">Selected work</p>
         <h2 id="work-title">作品</h2>
-        <p class="section-sub">Two live tools, built to be useful on day one. Both are open in the browser — no sign-up, no install.</p>
+        <p class="section-sub">Three live tools, built to be useful on day one. All are open in the browser — no sign-up, no install.</p>
       </div>
 
       <div class="work-grid">
@@ -1232,7 +1343,7 @@
           </div>
           <div class="work-body">
             <div class="work-top">
-              <span class="work-index">01 / 02</span>
+              <span class="work-index">01 / 03</span>
               <span class="tag">Live tool</span>
             </div>
             <h3>班表轉日曆<span>Roster-to-calendar</span></h3>
@@ -1279,7 +1390,7 @@
           </div>
           <div class="work-body">
             <div class="work-top">
-              <span class="work-index">02 / 02</span>
+              <span class="work-index">02 / 03</span>
               <span class="tag">Live tool</span>
             </div>
             <h3>隨機密碼產生器<span>Random password generator</span></h3>
@@ -1288,6 +1399,45 @@
               <li>8–64 chars</li><li>symbols</li><li>no confusables</li><li>copy</li>
             </ul>
             <a class="work-link" href="https://oreowork35.github.io/random-password-generator/" target="_blank" rel="noopener noreferrer">
+              View live site
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              <span class="host">oreowork35.github.io</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="glass work-card reveal" style="--reveal-delay: 160ms">
+          <div class="work-preview" aria-hidden="true">
+            <div class="mini-l2d">
+              <div class="l2d-stage">
+                <span class="l2d-glow"></span>
+                <span class="l2d-face"></span>
+                <span class="l2d-tag">Live2D</span>
+              </div>
+              <div class="l2d-chat">
+                <span class="l2d-msg">你好，我係 shizuku。</span>
+                <span class="l2d-msg me">同我傾計啦</span>
+                <span class="l2d-msg">本地 AI 即刻回覆</span>
+                <span class="l2d-meta">WebLLM · 免費</span>
+              </div>
+            </div>
+            <span class="float-note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              唔使 API key
+            </span>
+          </div>
+          <div class="work-body">
+            <div class="work-top">
+              <span class="work-index">03 / 03</span>
+              <span class="tag">Live demo</span>
+            </div>
+            <h3>Live2D shizuku 互動角色<span>— Interactive Live2D character</span></h3>
+            <p>Live2D 角色跟住滑鼠、撳佢有反應，仲可以打字同佢傾計 — 瀏覽器內 AI (WebLLM + Qwen2.5-1.5B) 免費回覆，唔使 API key。</p>
+            <ul class="chips" aria-label="Features">
+              <li>Live2D</li><li>WebGPU</li><li>WebLLM</li><li>Qwen2.5-1.5B</li>
+            </ul>
+            <p class="work-note">首次載入需下載約 1GB 模型，要用支援 WebGPU 的桌面 Chrome／Edge。</p>
+            <a class="work-link" href="https://oreowork35.github.io/live2d-shizuku/" target="_blank" rel="noopener noreferrer">
               View live site
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
               <span class="host">oreowork35.github.io</span>
